@@ -1,0 +1,1475 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "ca-ei-parental",
+  "cases": [
+    {
+      "id": "CA-EI-PAR-001",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIA-s4",
+        "EIA-s6-2",
+        "EIA-s14-1",
+        "EIA-s14-1-1-b",
+        "EIR-s77-996",
+        "EIR-s77-9992"
+      ],
+      "input": {
+        "province": "ON",
+        "employmentType": "employee",
+        "planType": "standard",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "75000.00",
+        "p1InsurableHours": "1800",
+        "matWeeks": "15",
+        "p1ParWeeks": "35",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "p1Eligible": true,
+        "p1NormalWeeklyCents": "144231",
+        "p1InsurableWeeklyCents": "132500",
+        "p1WeeklyMatCents": "72900",
+        "p1WeeklyParCents": "72900",
+        "matTotalCents": "1093500",
+        "p1ParTotalCents": "2551500",
+        "totalEiCents": "3645000",
+        "waitingWeeks": "0",
+        "totalPaidWeeks": "50",
+        "p1CalendarWeeks": "50",
+        "benchStdTotalEiCents": "3645000",
+        "benchExtTotalEiCents": "3759200",
+        "extMinusStdBenchCents": "114200"
+      },
+      "derivation": [
+        "Case 1 Standard: $75,000/52 = $1,442.31 capped at $1,325.00 MIE -> 55% = $728.75 -> $729/wk.",
+        "15 mat ($10,935) + 35 std par ($25,515) = $36,450; 2026 waiting waived -> 50 calendar wks."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-002",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIA-s12-3-b-ii",
+        "EIA-s14-1",
+        "EIR-s77-996"
+      ],
+      "input": {
+        "province": "ON",
+        "employmentType": "employee",
+        "planType": "extended",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "75000.00",
+        "p1InsurableHours": "1800",
+        "matWeeks": "15",
+        "p1ParWeeks": "61",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "p1WeeklyMatCents": "72900",
+        "p1WeeklyParCents": "43700",
+        "matTotalCents": "1093500",
+        "p1ParTotalCents": "2665700",
+        "totalEiCents": "3759200",
+        "waitingWeeks": "0",
+        "totalPaidWeeks": "76",
+        "p1CalendarWeeks": "76"
+      },
+      "derivation": [
+        "Case 1 Extended: 15 mat x $729 ($10,935) + 61 ext par x $437 ($26,657) = $37,592; 76 calendar wks."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-003",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIA-s14-1",
+        "EIA-s22",
+        "EIA-s23"
+      ],
+      "input": {
+        "province": "BC",
+        "employmentType": "employee",
+        "planType": "standard",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "52000.00",
+        "p1InsurableHours": "1200",
+        "matWeeks": "15",
+        "p1ParWeeks": "35",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "p1NormalWeeklyCents": "100000",
+        "p1InsurableWeeklyCents": "100000",
+        "p1WeeklyMatCents": "55000",
+        "p1WeeklyParCents": "55000",
+        "totalEiCents": "2750000",
+        "benchStdTotalEiCents": "2750000",
+        "benchExtTotalEiCents": "2838000",
+        "extMinusStdBenchCents": "88000"
+      },
+      "derivation": [
+        "Case 2 Standard: $52,000/52 = $1,000/wk -> 55% = $550/wk x 50 wks = $27,500."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-004",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIA-s14-1",
+        "EIA-s22",
+        "EIA-s23"
+      ],
+      "input": {
+        "province": "BC",
+        "employmentType": "employee",
+        "planType": "extended",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "52000.00",
+        "p1InsurableHours": "1200",
+        "matWeeks": "15",
+        "p1ParWeeks": "61",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "p1WeeklyMatCents": "55000",
+        "p1WeeklyParCents": "33000",
+        "totalEiCents": "2838000",
+        "p1CalendarWeeks": "76"
+      },
+      "derivation": [
+        "Case 2 Extended: 15 x $550 ($8,250) + 61 x $330 ($20,130) = $28,380."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-005",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIA-s12-4-b-i",
+        "EIA-s23"
+      ],
+      "input": {
+        "province": "AB",
+        "employmentType": "employee",
+        "planType": "standard",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "shared",
+        "p1AnnualSalaryCad": "70000.00",
+        "p1InsurableHours": "1800",
+        "matWeeks": "15",
+        "p1ParWeeks": "35",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "5",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "p1TotalEiCents": "3645000",
+        "p2WeeklyParCents": "55000",
+        "p2ParTotalCents": "275000",
+        "totalEiCents": "3920000",
+        "bonusWeeksUnlocked": "5",
+        "totalPaidWeeks": "55",
+        "waitingWeeks": "0"
+      },
+      "derivation": [
+        "Case 3 Shared Standard: P1 $36,450 + P2 5 bonus wks x $550 ($2,750) = $39,200."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-006",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIA-s12-4-b-ii",
+        "EIA-s23"
+      ],
+      "input": {
+        "province": "AB",
+        "employmentType": "employee",
+        "planType": "extended",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "shared",
+        "p1AnnualSalaryCad": "70000.00",
+        "p1InsurableHours": "1800",
+        "matWeeks": "15",
+        "p1ParWeeks": "61",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "8",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "p1TotalEiCents": "3759200",
+        "p2WeeklyParCents": "33000",
+        "p2ParTotalCents": "264000",
+        "totalEiCents": "4023200",
+        "bonusWeeksUnlocked": "8",
+        "totalPaidWeeks": "84",
+        "extMinusStdBenchCents": "103200"
+      },
+      "derivation": [
+        "Case 3 Shared Extended: P1 $37,592 + P2 8 bonus wks x $330 ($2,640) = $40,232 (+$1,032 vs Standard)."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-007",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIR-s38"
+      ],
+      "input": {
+        "province": "ON",
+        "employmentType": "employee",
+        "planType": "standard",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "78000.00",
+        "p1InsurableHours": "1950",
+        "matWeeks": "15",
+        "p1ParWeeks": "35",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "95",
+        "topUpWeeks": "15"
+      },
+      "expected": {
+        "targetWeeklyCents": "142500",
+        "topUpMatWeeks": "15",
+        "topUpParWeeks": "0",
+        "weeklyTopUpMatCents": "69600",
+        "totalTopUpCents": "1044000",
+        "totalEiCents": "3645000",
+        "combinedGrossCents": "4689000"
+      },
+      "derivation": [
+        "Case 4 Standard + 15w Top-Up: $1,500/wk x 95% = $1,425; ($1,425 - $729) x 15 = $10,440; Combined $46,890."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-008",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIR-s38"
+      ],
+      "input": {
+        "province": "ON",
+        "employmentType": "employee",
+        "planType": "extended",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "78000.00",
+        "p1InsurableHours": "1950",
+        "matWeeks": "15",
+        "p1ParWeeks": "61",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "95",
+        "topUpWeeks": "16"
+      },
+      "expected": {
+        "targetWeeklyCents": "142500",
+        "topUpMatWeeks": "15",
+        "topUpParWeeks": "1",
+        "weeklyTopUpMatCents": "69600",
+        "weeklyTopUpParCents": "98800",
+        "totalTopUpCents": "1142800",
+        "totalEiCents": "3759200",
+        "combinedGrossCents": "4902000"
+      },
+      "derivation": [
+        "Case 5 Cross-Phase Extended 16w Top-Up: 15 mat wks x ($1,425-$729) = $10,440 + 1 ext wk x ($1,425-$437) = $988 -> $11,428."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-009",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIA-s13",
+        "EIR-s77-996"
+      ],
+      "input": {
+        "province": "ON",
+        "employmentType": "employee",
+        "planType": "standard",
+        "waitingPeriodMode": "voluntary_1wk",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "75000.00",
+        "p1InsurableHours": "1800",
+        "matWeeks": "15",
+        "p1ParWeeks": "35",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "waitingWeeks": "1",
+        "totalPaidWeeks": "50",
+        "p1CalendarWeeks": "51",
+        "totalEiCents": "3645000"
+      },
+      "derivation": [
+        "Case 6 Voluntary 1-wk waiting period: 1 unpaid waiting wk + 50 paid wks = 51 calendar wks, EI unchanged $36,450."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-010",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIA-s13",
+        "EIR-s77-9992"
+      ],
+      "input": {
+        "province": "ON",
+        "employmentType": "employee",
+        "planType": "extended",
+        "waitingPeriodMode": "voluntary_1wk",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "75000.00",
+        "p1InsurableHours": "1800",
+        "matWeeks": "15",
+        "p1ParWeeks": "61",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "waitingWeeks": "1",
+        "totalPaidWeeks": "76",
+        "p1CalendarWeeks": "77",
+        "totalEiCents": "3759200"
+      },
+      "derivation": [
+        "Voluntary 1-wk waiting period Extended: 1 unpaid wk + 76 paid wks = 77 calendar wks."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-011",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIA-s7",
+        "EIR-s93"
+      ],
+      "input": {
+        "province": "ON",
+        "employmentType": "employee",
+        "planType": "standard",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "52000.00",
+        "p1InsurableHours": "550",
+        "matWeeks": "15",
+        "p1ParWeeks": "35",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "95",
+        "topUpWeeks": "15"
+      },
+      "expected": {
+        "p1Eligible": false,
+        "p1HoursShortfall": "50",
+        "totalEiCents": "0",
+        "totalTopUpCents": "0",
+        "combinedGrossCents": "0",
+        "totalPaidWeeks": "0",
+        "waitingWeeks": "0"
+      },
+      "derivation": [
+        "Case 7b: 550 insurable hours < 600h minimum -> shortfall 50h, EI $0, top-up $0."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-012",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIR-s93"
+      ],
+      "input": {
+        "province": "ON",
+        "employmentType": "employee",
+        "planType": "standard",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "52000.00",
+        "p1InsurableHours": "600",
+        "matWeeks": "15",
+        "p1ParWeeks": "35",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "p1Eligible": true,
+        "p1HoursShortfall": "0",
+        "totalEiCents": "2750000"
+      },
+      "derivation": [
+        "Exact 600h threshold: eligible with 0 shortfall -> $27,500."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-013",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIR-s93"
+      ],
+      "input": {
+        "province": "ON",
+        "employmentType": "employee",
+        "planType": "standard",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "52000.00",
+        "p1InsurableHours": "599",
+        "matWeeks": "15",
+        "p1ParWeeks": "35",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "p1Eligible": false,
+        "p1HoursShortfall": "1",
+        "totalEiCents": "0"
+      },
+      "derivation": [
+        "599h (1h below 600h): ineligible, shortfall 1h, EI $0."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-014",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIA-s4",
+        "EIA-s14-1-1-b"
+      ],
+      "input": {
+        "province": "MB",
+        "employmentType": "employee",
+        "planType": "standard",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "68900.00",
+        "p1InsurableHours": "1800",
+        "matWeeks": "15",
+        "p1ParWeeks": "35",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "p1NormalWeeklyCents": "132500",
+        "p1InsurableWeeklyCents": "132500",
+        "p1WeeklyMatCents": "72900",
+        "p1WeeklyParCents": "72900",
+        "totalEiCents": "3645000"
+      },
+      "derivation": [
+        "Exact 2026 MIE $68,900/52 = $1,325.00/wk -> $729/wk x 50 = $36,450."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-015",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIA-s4",
+        "EIA-s14-1"
+      ],
+      "input": {
+        "province": "SK",
+        "employmentType": "employee",
+        "planType": "extended",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "68900.00",
+        "p1InsurableHours": "1800",
+        "matWeeks": "15",
+        "p1ParWeeks": "61",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "p1WeeklyExtParCents": "43700",
+        "totalEiCents": "3759200"
+      },
+      "derivation": [
+        "Exact 2026 MIE Extended: $1,325 x 33% = $437.25 -> $437/wk; 15*$729 + 61*$437 = $37,592."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-016",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIA-s6-2"
+      ],
+      "input": {
+        "province": "ON",
+        "employmentType": "employee",
+        "planType": "standard",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "47320.00",
+        "p1InsurableHours": "1400",
+        "matWeeks": "15",
+        "p1ParWeeks": "35",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "p1NormalWeeklyCents": "91000",
+        "p1WeeklyMatCents": "50100",
+        "p1WeeklyStdParCents": "50100",
+        "p1WeeklyExtParCents": "30000",
+        "totalEiCents": "2505000"
+      },
+      "derivation": [
+        "EIA s. 6(2) HALF_UP: $47,320/52 = $910/wk -> 55% = $500.50 -> rounds UP to $501/wk x 50 = $25,050."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-017",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIA-s6-2"
+      ],
+      "input": {
+        "province": "ON",
+        "employmentType": "employee",
+        "planType": "extended",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "47320.00",
+        "p1InsurableHours": "1400",
+        "matWeeks": "15",
+        "p1ParWeeks": "61",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "matTotalCents": "751500",
+        "p1ParTotalCents": "1830000",
+        "totalEiCents": "2581500"
+      },
+      "derivation": [
+        "EIA s. 6(2) Extended: $910 x 33% = $300.30 -> $300/wk; 15*$501 ($7,515) + 61*$300 ($18,300) = $25,815."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-018",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIA-s12-3-b-i",
+        "EIA-s23"
+      ],
+      "input": {
+        "province": "NB",
+        "employmentType": "employee",
+        "planType": "standard",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "75000.00",
+        "p1InsurableHours": "1800",
+        "matWeeks": "0",
+        "p1ParWeeks": "35",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "effMatWeeks": "0",
+        "matTotalCents": "0",
+        "p1ParTotalCents": "2551500",
+        "totalEiCents": "2551500",
+        "p1CalendarWeeks": "35"
+      },
+      "derivation": [
+        "Non-birth parent Standard: 0 mat + 35 x $729 = $25,515."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-019",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIA-s12-3-b-ii",
+        "EIA-s23"
+      ],
+      "input": {
+        "province": "NL",
+        "employmentType": "employee",
+        "planType": "extended",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "75000.00",
+        "p1InsurableHours": "1800",
+        "matWeeks": "0",
+        "p1ParWeeks": "61",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "effMatWeeks": "0",
+        "p1ParTotalCents": "2665700",
+        "totalEiCents": "2665700",
+        "p1CalendarWeeks": "61"
+      },
+      "derivation": [
+        "Non-birth parent Extended: 0 mat + 61 x $437 = $26,657."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-020",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIA-s12-4-b-i"
+      ],
+      "input": {
+        "province": "ON",
+        "employmentType": "employee",
+        "planType": "standard",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "shared",
+        "p1AnnualSalaryCad": "78000.00",
+        "p1InsurableHours": "1800",
+        "matWeeks": "15",
+        "p1ParWeeks": "20",
+        "p2AnnualSalaryCad": "68900.00",
+        "p2InsurableHours": "1800",
+        "p2ParWeeks": "20",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "p1TotalEiCents": "2551500",
+        "p2ParTotalCents": "1458000",
+        "totalEiCents": "4009500",
+        "bonusWeeksUnlocked": "5",
+        "totalPaidWeeks": "55"
+      },
+      "derivation": [
+        "Shared Standard equal 20+20: P1 35*$729 ($25,515) + P2 20*$729 ($14,580) = $40,095 (+5 bonus wks)."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-021",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIA-s12-4-b-ii"
+      ],
+      "input": {
+        "province": "ON",
+        "employmentType": "employee",
+        "planType": "extended",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "shared",
+        "p1AnnualSalaryCad": "78000.00",
+        "p1InsurableHours": "1800",
+        "matWeeks": "15",
+        "p1ParWeeks": "35",
+        "p2AnnualSalaryCad": "68900.00",
+        "p2InsurableHours": "1800",
+        "p2ParWeeks": "34",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "matTotalCents": "1093500",
+        "p1ParTotalCents": "1529500",
+        "p2ParTotalCents": "1485800",
+        "totalEiCents": "4108800",
+        "bonusWeeksUnlocked": "8",
+        "totalPaidWeeks": "84"
+      },
+      "derivation": [
+        "Shared Extended 35+34: 15*$729 ($10,935) + 35*$437 ($15,295) + 34*$437 ($14,858) = $41,088 (+8 bonus wks)."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-022",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIA-s12-4-b-i"
+      ],
+      "input": {
+        "province": "PE",
+        "employmentType": "employee",
+        "planType": "standard",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "shared",
+        "p1AnnualSalaryCad": "52000.00",
+        "p1InsurableHours": "1200",
+        "matWeeks": "15",
+        "p1ParWeeks": "20",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1200",
+        "p2ParWeeks": "10",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "bonusWeeksUnlocked": "0",
+        "totalPaidWeeks": "45",
+        "totalEiCents": "2475000"
+      },
+      "derivation": [
+        "Shared Standard 20+10 = 30 <= 35 -> 0 bonus weeks unlocked; 45 x $550 = $24,750."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-023",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIR-s93"
+      ],
+      "input": {
+        "province": "ON",
+        "employmentType": "employee",
+        "planType": "standard",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "shared",
+        "p1AnnualSalaryCad": "75000.00",
+        "p1InsurableHours": "1800",
+        "matWeeks": "15",
+        "p1ParWeeks": "35",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "400",
+        "p2ParWeeks": "5",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "p1Eligible": true,
+        "p2Eligible": false,
+        "p2HoursShortfall": "200",
+        "effP2ParWeeks": "0",
+        "p2ParTotalCents": "0",
+        "totalEiCents": "3645000",
+        "bonusWeeksUnlocked": "0"
+      },
+      "derivation": [
+        "Shared with ineligible P2 (400h < 600h): P2 EI $0, shortfall 200h, 0 bonus wks, P1 $36,450."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-024",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIR-s38"
+      ],
+      "input": {
+        "province": "ON",
+        "employmentType": "employee",
+        "planType": "extended",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "104000.00",
+        "p1InsurableHours": "2000",
+        "matWeeks": "15",
+        "p1ParWeeks": "61",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "100",
+        "topUpWeeks": "20"
+      },
+      "expected": {
+        "targetWeeklyCents": "200000",
+        "topUpMatWeeks": "15",
+        "topUpParWeeks": "5",
+        "weeklyTopUpMatCents": "127100",
+        "weeklyTopUpParCents": "156300",
+        "totalTopUpCents": "2688000",
+        "totalEiCents": "3759200",
+        "combinedGrossCents": "6447200"
+      },
+      "derivation": [
+        "100% EIR s. 38 ceiling ($2,000/wk) for 20 wks on Extended: 15*($2,000-$729) + 5*($2,000-$437) = $19,065 + $7,815 = $26,880."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-025",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIR-s38"
+      ],
+      "input": {
+        "province": "BC",
+        "employmentType": "employee",
+        "planType": "standard",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "52000.00",
+        "p1InsurableHours": "1200",
+        "matWeeks": "15",
+        "p1ParWeeks": "35",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "50",
+        "topUpWeeks": "15"
+      },
+      "expected": {
+        "weeklyTopUpMatCents": "0",
+        "weeklyTopUpParCents": "0",
+        "totalTopUpCents": "0",
+        "combinedGrossCents": "2750000"
+      },
+      "derivation": [
+        "Top-up target 50% ($500) < EI 55% ($550) -> weekly top-up floored at $0."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-026",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EIR-s38"
+      ],
+      "input": {
+        "province": "ON",
+        "employmentType": "employee",
+        "planType": "extended",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "78000.00",
+        "p1InsurableHours": "1950",
+        "matWeeks": "0",
+        "p1ParWeeks": "61",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "95",
+        "topUpWeeks": "10"
+      },
+      "expected": {
+        "topUpMatWeeks": "0",
+        "topUpParWeeks": "10",
+        "weeklyTopUpParCents": "98800",
+        "totalTopUpCents": "988000",
+        "totalEiCents": "2665700",
+        "combinedGrossCents": "3653700"
+      },
+      "derivation": [
+        "Non-birth parent (0 mat) with 10w Extended top-up at 95% ($1,425): 10 * ($1,425 - $437) = $9,880."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-027",
+      "kind": "effective-date",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2025-12-28",
+      "sourceRefs": [
+        "Service-Canada-2026-MIE"
+      ],
+      "input": {
+        "province": "NS",
+        "employmentType": "employee",
+        "planType": "standard",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "68900.00",
+        "p1InsurableHours": "1800",
+        "matWeeks": "15",
+        "p1ParWeeks": "35",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "totalEiCents": "3645000"
+      },
+      "derivation": [
+        "Active 2026 EI statutory rate year start boundary Sunday 2025-12-28."
+      ]
+    },
+    {
+      "id": "CA-EI-PAR-028",
+      "kind": "effective-date",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ca-ei-parental-2026",
+      "evaluationDate": "2026-12-26",
+      "sourceRefs": [
+        "Service-Canada-2026-MIE"
+      ],
+      "input": {
+        "province": "YT",
+        "employmentType": "employee",
+        "planType": "extended",
+        "waitingPeriodMode": "waived_2026",
+        "sharingMode": "single",
+        "p1AnnualSalaryCad": "68900.00",
+        "p1InsurableHours": "1800",
+        "matWeeks": "15",
+        "p1ParWeeks": "61",
+        "p2AnnualSalaryCad": "52000.00",
+        "p2InsurableHours": "1500",
+        "p2ParWeeks": "0",
+        "topUpPercent": "0",
+        "topUpWeeks": "0"
+      },
+      "expected": {
+        "totalEiCents": "3759200"
+      },
+      "derivation": [
+        "Active 2026 EI statutory rate year end boundary Saturday 2026-12-26 (before 2027 schedule on 2026-12-27)."
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "CA-EI-PAR-AMOUNT-001: Exact Canadian annual salary in cents (0.00..1000000.00 CAD/yr) with decimal dot, rejecting grouping commas and sub-cent precision",
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "100000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "75,000",
+        null
+      ],
+      "extra": [
+        [
+          "75000.00",
+          7500000
+        ],
+        [
+          "68900",
+          6890000
+        ],
+        [
+          "75,000.00",
+          null
+        ],
+        [
+          "75000.005",
+          null
+        ],
+        [
+          "-100",
+          null
+        ],
+        [
+          "1000000.01",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "p1AnnualSalaryCadField": {
+        "basis": "CA-EI-PAR-FIELD-SAL1-001: Parent 1 annual gross salary accepts 0.00..1000000.00 CAD/yr",
+        "field": "p1AnnualSalaryCad",
+        "outputId": "totalEiCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "75000.00",
+          3645000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "75,000.00",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ],
+          [
+            "52000.00",
+            2750000
+          ]
+        ]
+      },
+      "p2AnnualSalaryCadField": {
+        "basis": "CA-EI-PAR-FIELD-SAL2-001: Parent 2 annual gross salary accepts 0.00..1000000.00 CAD/yr",
+        "field": "p2AnnualSalaryCad",
+        "outputId": "totalEiCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "52000.00",
+          3645000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-10",
+            null
+          ],
+          [
+            "52,000",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ]
+        ]
+      },
+      "p1InsurableHoursField": {
+        "basis": "CA-EI-PAR-FIELD-HRS1-001: Parent 1 insurable hours accepts 0..3000 (threshold 600h)",
+        "field": "p1InsurableHours",
+        "outputId": "totalEiCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "1800",
+          3645000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "600.5",
+            null
+          ],
+          [
+            "3001",
+            null
+          ],
+          [
+            "599",
+            0
+          ],
+          [
+            "600",
+            3645000
+          ]
+        ]
+      },
+      "p2InsurableHoursField": {
+        "basis": "CA-EI-PAR-FIELD-HRS2-001: Parent 2 insurable hours accepts 0..3000",
+        "field": "p2InsurableHours",
+        "outputId": "totalEiCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "1500",
+          3645000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-5",
+            null
+          ],
+          [
+            "1500.2",
+            null
+          ],
+          [
+            "3001",
+            null
+          ]
+        ]
+      },
+      "matWeeksField": {
+        "basis": "CA-EI-PAR-FIELD-MAT-001: Maternity weeks accepts 0..15",
+        "field": "matWeeks",
+        "outputId": "matTotalCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "15",
+          1093500
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "16",
+            null
+          ],
+          [
+            "15.5",
+            null
+          ],
+          [
+            "0",
+            0
+          ]
+        ]
+      },
+      "p1ParWeeksField": {
+        "basis": "CA-EI-PAR-FIELD-PAR1-001: Parent 1 parental weeks accepts 0..61",
+        "field": "p1ParWeeks",
+        "outputId": "p1ParTotalCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "35",
+          2551500
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "62",
+            null
+          ],
+          [
+            "35.5",
+            null
+          ],
+          [
+            "0",
+            0
+          ]
+        ]
+      },
+      "p2ParWeeksField": {
+        "basis": "CA-EI-PAR-FIELD-PAR2-001: Parent 2 parental weeks accepts 0..61",
+        "field": "p2ParWeeks",
+        "outputId": "p2ParTotalCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "62",
+            null
+          ],
+          [
+            "5.5",
+            null
+          ]
+        ]
+      },
+      "topUpPercentField": {
+        "basis": "CA-EI-PAR-FIELD-TUPCT-001: Employer top-up target accepts 0..100",
+        "field": "topUpPercent",
+        "outputId": "totalTopUpCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "101",
+            null
+          ],
+          [
+            "95.5",
+            null
+          ]
+        ]
+      },
+      "topUpWeeksField": {
+        "basis": "CA-EI-PAR-FIELD-TUWKS-001: Employer top-up weeks accepts 0..76",
+        "field": "topUpWeeks",
+        "outputId": "totalTopUpCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "77",
+            null
+          ],
+          [
+            "15.5",
+            null
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "mieCap2026Boundary": {
+        "basis": "CA-EI-PAR-BOUNDARY-MIE: 2026 MIE $68,900/yr ($1,325/wk) caps Standard at $729/wk",
+        "field": "p1AnnualSalaryCad",
+        "outputId": "p1WeeklyMatCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "68000.00",
+          71900
+        ],
+        "at": [
+          "68900.00",
+          72900
+        ],
+        "after": [
+          "80000.00",
+          72900
+        ]
+      },
+      "hours600ThresholdBoundary": {
+        "basis": "CA-EI-PAR-BOUNDARY-600H: 600 insurable hours minimum threshold",
+        "field": "p1InsurableHours",
+        "outputId": "totalEiCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "599",
+          0
+        ],
+        "at": [
+          "600",
+          3645000
+        ],
+        "after": [
+          "601",
+          3645000
+        ]
+      },
+      "waitingPeriodWaiver2026Boundary": {
+        "basis": "CA-EI-PAR-BOUNDARY-WAIT: 2026 waiting-period waiver (0 wks) vs voluntary 1 wk",
+        "field": "waitingPeriodMode",
+        "outputId": "p1CalendarWeeks",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "waitingPeriodMode": "waived_2026",
+            "matWeeks": "15",
+            "p1ParWeeks": "35"
+          },
+          50
+        ],
+        "at": [
+          {
+            "waitingPeriodMode": "voluntary_1wk",
+            "matWeeks": "15",
+            "p1ParWeeks": "35"
+          },
+          51
+        ],
+        "after": [
+          {
+            "waitingPeriodMode": "voluntary_1wk",
+            "planType": "extended",
+            "matWeeks": "15",
+            "p1ParWeeks": "61"
+          },
+          77
+        ]
+      },
+      "phaseAwareTopUp16wkBoundary": {
+        "basis": "CA-EI-PAR-BOUNDARY-TOPUP: Cross-phase Extended 16-week top-up computes $11,428 (15*$696 + 1*$988)",
+        "field": "topUpWeeks",
+        "outputId": "totalTopUpCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "planType": "extended",
+            "p1AnnualSalaryCad": "78000.00",
+            "matWeeks": "15",
+            "p1ParWeeks": "61",
+            "topUpPercent": "95",
+            "topUpWeeks": "15"
+          },
+          1044000
+        ],
+        "at": [
+          {
+            "planType": "extended",
+            "p1AnnualSalaryCad": "78000.00",
+            "matWeeks": "15",
+            "p1ParWeeks": "61",
+            "topUpPercent": "95",
+            "topUpWeeks": "16"
+          },
+          1142800
+        ],
+        "after": [
+          {
+            "planType": "extended",
+            "p1AnnualSalaryCad": "78000.00",
+            "matWeeks": "15",
+            "p1ParWeeks": "61",
+            "topUpPercent": "95",
+            "topUpWeeks": "17"
+          },
+          1241600
+        ]
+      }
+    }
+  }
+}

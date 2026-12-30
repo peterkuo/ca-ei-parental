@@ -1,0 +1,94 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "CA-EI-PAR-AMOUNT-001: Exact Canadian annual salary in cents (0.00..1000000.00 CAD/yr) with decimal dot, rejecting grouping commas and sub-cent precision",
+      "regional": true
+    },
+    "p1AnnualSalaryCadField": {
+      "kind": "field",
+      "basis": "CA-EI-PAR-FIELD-SAL1-001: Parent 1 annual gross salary accepts 0.00..1000000.00 CAD/yr",
+      "regional": true
+    },
+    "p2AnnualSalaryCadField": {
+      "kind": "field",
+      "basis": "CA-EI-PAR-FIELD-SAL2-001: Parent 2 annual gross salary accepts 0.00..1000000.00 CAD/yr",
+      "regional": true
+    },
+    "p1InsurableHoursField": {
+      "kind": "field",
+      "basis": "CA-EI-PAR-FIELD-HRS1-001: Parent 1 insurable hours accepts 0..3000 (threshold 600h)",
+      "regional": true
+    },
+    "p2InsurableHoursField": {
+      "kind": "field",
+      "basis": "CA-EI-PAR-FIELD-HRS2-001: Parent 2 insurable hours accepts 0..3000",
+      "regional": true
+    },
+    "matWeeksField": {
+      "kind": "field",
+      "basis": "CA-EI-PAR-FIELD-MAT-001: Maternity weeks accepts 0..15",
+      "regional": true
+    },
+    "p1ParWeeksField": {
+      "kind": "field",
+      "basis": "CA-EI-PAR-FIELD-PAR1-001: Parent 1 parental weeks accepts 0..61",
+      "regional": true
+    },
+    "p2ParWeeksField": {
+      "kind": "field",
+      "basis": "CA-EI-PAR-FIELD-PAR2-001: Parent 2 parental weeks accepts 0..61",
+      "regional": true
+    },
+    "topUpPercentField": {
+      "kind": "field",
+      "basis": "CA-EI-PAR-FIELD-TUPCT-001: Employer top-up target accepts 0..100",
+      "regional": true
+    },
+    "topUpWeeksField": {
+      "kind": "field",
+      "basis": "CA-EI-PAR-FIELD-TUWKS-001: Employer top-up weeks accepts 0..76",
+      "regional": true
+    },
+    "mieCap2026Boundary": {
+      "kind": "boundary",
+      "basis": "CA-EI-PAR-BOUNDARY-MIE: 2026 MIE $68,900/yr ($1,325/wk) caps Standard at $729/wk",
+      "regional": true
+    },
+    "hours600ThresholdBoundary": {
+      "kind": "boundary",
+      "basis": "CA-EI-PAR-BOUNDARY-600H: 600 insurable hours minimum threshold",
+      "regional": true
+    },
+    "waitingPeriodWaiver2026Boundary": {
+      "kind": "boundary",
+      "basis": "CA-EI-PAR-BOUNDARY-WAIT: 2026 waiting-period waiver (0 wks) vs voluntary 1 wk",
+      "regional": true
+    },
+    "phaseAwareTopUp16wkBoundary": {
+      "kind": "boundary",
+      "basis": "CA-EI-PAR-BOUNDARY-TOPUP: Cross-phase Extended 16-week top-up computes $11,428 (15*$696 + 1*$988)",
+      "regional": true
+    }
+  }
+}

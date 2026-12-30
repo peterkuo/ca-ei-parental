@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en-CA" data-region="CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="Canada EI Maternity &amp; Parental Benefits Calculator 2026 (Service Canada): 2026 MIE $68,900 ($729/wk Standard 55% vs $437/wk Extended 33%), 2-parent bonus sharing weeks (+5/+8), 2026 waiting-period waiver (EIR §77.996/§77.9992), and phase-aware EIR §38 employer top-up.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Canada EI Maternity &amp; Parental Benefits Calculator 2026">
+  <meta property="og:description" content="100% offline exact BigInt calculator for 2026 Canada EI Maternity &amp; Parental benefits: Standard 55% vs Extended 33%, 2-parent sharing, 2026 waiting-period waiver, and phase-aware employer top-up.">
+  <title>Canada EI Maternity &amp; Parental Benefits Calculator 2026</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="CA">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 4.5 9.2V20h15V9.2L12 3.5Z"/><path d="M9.5 14.5a2.5 2.5 0 0 1 5 0V20h-5v-5.5Z"/><circle cx="12" cy="9.4" r="1.6"/></svg>
+          <strong id="appTitle" data-text="appTitle">Canada EI Maternity &amp; Parental 2026</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">CA · EI 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Undo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Redo" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help and official sources" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">2026 Federal EI rules (MIE $68,900 · $729/wk Standard 55% · $437/wk Extended 33% · 2026 waiting-period waiver). Verify 2027 rates ($749/$449) for claims starting on or after Dec 27, 2026.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Saved local data had an invalid or corrupted format. Derived outputs are paused until cleared.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Reset saved data</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Unexpected error. Reset inputs or reload the page.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Reset</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Sections">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Result</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Inputs</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Breakdown</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Total Combined Gross (EI + Top-Up)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">—</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">—</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">—</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barStdLabel">Standard (55%)</span>
+            <div class="bar-track"><span id="barStdFill" class="bar-fill is-std" style="width:0%"></span></div>
+            <strong id="barStdVal" class="bar-val num" dir="ltr">—</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barExtLabel">Extended (33%)</span>
+            <div class="bar-track"><span id="barExtFill" class="bar-fill is-ext" style="width:0%"></span></div>
+            <strong id="barExtVal" class="bar-val num" dir="ltr">—</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barEiLabel">Active EI Total</span>
+            <div class="bar-track"><span id="barEiFill" class="bar-fill is-ei" style="width:0%"></span></div>
+            <strong id="barEiVal" class="bar-val num accent-text" dir="ltr">—</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barTopUpLabel">Employer Top-Up</span>
+            <div class="bar-track"><span id="barTopUpFill" class="bar-fill is-topup" style="width:0%"></span></div>
+            <strong id="barTopUpVal" class="bar-val num" dir="ltr">—</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiMatLabel">Maternity EI (55% · max 15w)</span>
+            <strong id="matOut" class="num" dir="ltr">—</strong>
+            <small id="matSub" class="cell-sub num" dir="ltr">—</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiParLabel">Parental EI (P1 + P2)</span>
+            <strong id="parOut" class="num accent-text" dir="ltr">—</strong>
+            <small id="parSub" class="cell-sub num" dir="ltr">—</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiTopUpLabel">Employer Top-Up (EIR §38)</span>
+            <strong id="topUpOut" class="num" dir="ltr">—</strong>
+            <small id="topUpSub" class="cell-sub num" dir="ltr">—</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDurationLabel">Leave Duration &amp; Waiting</span>
+            <strong id="durationOut" class="num" dir="ltr">—</strong>
+            <small id="durationSub" class="cell-sub num" dir="ltr">—</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="detailTitle">2026 EI Breakdown &amp; Statutory Notes</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Active rule</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowWeeklyRates">Weekly EI rates (EIA §6(2) whole $)</td>
+                <td id="weeklyRatesOut" class="num" dir="ltr">—</td>
+              </tr>
+              <tr>
+                <td data-text="rowStdVsExt">Standard vs Extended benchmark</td>
+                <td id="stdVsExtOut" class="num" dir="ltr">—</td>
+              </tr>
+              <tr>
+                <td data-text="rowTopUpPhase">Phase-aware top-up split</td>
+                <td id="topUpPhaseOut" class="num" dir="ltr">—</td>
+              </tr>
+              <tr>
+                <td data-text="rowEligibility">Eligibility &amp; waiting period</td>
+                <td id="eligDetailOut" class="num" dir="ltr">—</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Copy summary</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Export CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Print A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Share</button>
+        </div>
+
+        <div class="privacy-bar">
+          <button id="saveLocalBtn" type="button" class="toggle-chip" aria-pressed="false" data-text="saveLocalBtn">Save on this device</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="toggle-chip" aria-pressed="false" data-text="shareIncludeScenario">Include scenario in share</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="section-head">
+          <strong data-text="inputsTitle">Household, Plan &amp; Employer Top-Up</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Reset</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Quick scenarios">
+          <button id="presetStdMaxBtn" type="button" class="chip-btn is-active" data-text="presetStdMax">Std 15+35</button>
+          <button id="presetExtTopUpBtn" type="button" class="chip-btn" data-text="presetExtTopUp">Ext + 16w Top-Up</button>
+          <button id="presetSharedBtn" type="button" class="chip-btn" data-text="presetShared">Shared +5w</button>
+          <button id="presetBelowMieBtn" type="button" class="chip-btn" data-text="presetBelowMie">$52k Below MIE</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span data-text="provinceLabel">Province / Territory</span>
+            <select id="provinceIn">
+              <option value="ON" selected>ON — Ontario</option>
+              <option value="BC">BC — British Columbia</option>
+              <option value="AB">AB — Alberta</option>
+              <option value="MB">MB — Manitoba</option>
+              <option value="SK">SK — Saskatchewan</option>
+              <option value="NS">NS — Nova Scotia</option>
+              <option value="NB">NB — New Brunswick</option>
+              <option value="NL">NL — Newfoundland &amp; Labrador</option>
+              <option value="PE">PE — Prince Edward Island</option>
+              <option value="YT">YT — Yukon</option>
+              <option value="NT">NT — Northwest Territories</option>
+              <option value="NU">NU — Nunavut</option>
+              <option value="QC" data-text="provinceQcOpt">QC — Québec (QPIP / RQAP — Out of scope)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="employmentLabel">Employment status</span>
+            <select id="employmentTypeIn">
+              <option value="employee" selected data-text="empEmployeeOpt">Regular insurable employee (EIA §7–8 · 600h)</option>
+              <option value="self_employed" data-text="empSelfOpt">Self-employed (Voluntary EI — Out of scope)</option>
+            </select>
+          </label>
+
+          <label class="field span-2">
+            <span data-text="planTypeLabel">Parental option (irrevocable · EIA §23(1.2))</span>
+            <select id="planTypeIn">
+              <option value="standard" selected data-text="planStdOpt">Standard — 55% (max $729/wk · 35w / 40w shared)</option>
+              <option value="extended" data-text="planExtOpt">Extended — 33% (max $437/wk · 61w / 69w shared)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="waitingModeLabel">Waiting period (2026 waiver · EIR §77.996/§77.9992)</span>
+            <select id="waitingModeIn">
+              <option value="waived_2026" selected data-text="waitWaivedOpt">Waived (0 unpaid wks — 2026 default)</option>
+              <option value="voluntary_1wk" data-text="waitVoluntaryOpt">Voluntary 1 unpaid wk (employer top-up opt-in)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="sharingModeLabel">Parental sharing</span>
+            <select id="sharingModeIn">
+              <option value="single" selected data-text="sharingSingleOpt">1 parent (max 35w Std / 61w Ext)</option>
+              <option value="shared" data-text="sharingSharedOpt">2 parents shared (+5w Std / +8w Ext bonus)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="p1SalaryLabel">Parent 1 annual salary (CAD)</span>
+            <input id="p1SalaryIn" type="text" inputmode="decimal" autocomplete="off" value="75000.00" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="p1HoursLabel">Parent 1 insurable hours (min 600)</span>
+            <input id="p1HoursIn" type="text" inputmode="numeric" autocomplete="off" value="1800" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="matWeeksLabel">Maternity weeks (birth parent · 0–15)</span>
+            <input id="matWeeksIn" type="text" inputmode="numeric" autocomplete="off" value="15" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="p1ParWeeksLabel">Parent 1 parental weeks</span>
+            <input id="p1ParWeeksIn" type="text" inputmode="numeric" autocomplete="off" value="35" dir="ltr">
+          </label>
+
+          <label id="p2SalaryRow" class="field" hidden>
+            <span data-text="p2SalaryLabel">Parent 2 annual salary (CAD)</span>
+            <input id="p2SalaryIn" type="text" inputmode="decimal" autocomplete="off" value="52000.00" dir="ltr">
+          </label>
+
+          <label id="p2HoursRow" class="field" hidden>
+            <span data-text="p2HoursLabel">Parent 2 insurable hours (min 600)</span>
+            <input id="p2HoursIn" type="text" inputmode="numeric" autocomplete="off" value="1500" dir="ltr">
+          </label>
+
+          <label id="p2ParWeeksRow" class="field span-2" hidden>
+            <span data-text="p2ParWeeksLabel">Parent 2 parental weeks</span>
+            <input id="p2ParWeeksIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="topUpPctLabel">Employer top-up target (% · max 100%)</span>
+            <input id="topUpPctIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="topUpWeeksLabel">Employer top-up weeks (P1 paid leave)</span>
+            <input id="topUpWeeksIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+          </label>
+        </div>
+
+        <p class="legal-note" data-text="legalNote">Gross pre-tax estimate for 2026 federal EI (regular employees outside Québec, &gt;40% weekly earnings drop, EIA §8 qualifying period). Steady annual/52 proxy (Service Canada uses 14–22 best weeks). Excludes Québec QPIP (EIR §76.09), self-employed voluntary EI, and ESDC’s 15-week Adoption &amp; Surrogacy Benefit effective Dec 13, 2026.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="helpTitle">Help, Official Sources &amp; Settings</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <div class="dialog-body">
+      <div class="lang-row">
+        <label for="language" data-text="language">Language</label>
+        <select id="language" aria-label="Language"></select>
+      </div>
+      <section>
+        <h3 data-text="sourcesHeading">Primary Official Sources (2026)</h3>
+        <p data-text="sourcesBody"></p>
+      </section>
+      <section>
+        <h3 data-text="assumptionsHeading">Scope, Proxies &amp; Exclusions (v1.0)</h3>
+        <p data-text="assumptionsBody"></p>
+      </section>
+      <section>
+        <h3 data-text="privacyHeading">Privacy &amp; Local Storage</h3>
+        <p data-text="privacyBody"></p>
+        <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Clear saved data</button>
+      </section>
+      <button id="share" type="button" class="btn-secondary" data-text="share">Share app link</button>
+      <!-- web:install -->
+      <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates &amp; install</button>
+      <p data-text="browserUpdates"></p>
+      <span id="updateStatus" role="status"></span>
+      <a id="offline" href="./offline.html" download="ca-ei-parental.html">
+        <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+      </a>
+      <p data-text="downloadHelp"></p>
+      <details id="versions">
+        <summary data-text="pastTitle">Version history</summary>
+        <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+        <p data-text="pastHint"></p>
+        <p id="versionNotice" role="status" hidden></p>
+        <ul id="pastVersions"></ul>
+        <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+      </details>
+      <h3>iPhone / iPad</h3>
+      <p data-text="installApple"></p>
+      <h3>Android</h3>
+      <p data-text="installAndroid"></p>
+      <!-- /web:install -->
+      <footer>
+        <p data-text="author"></p>
+        <div class="footer-links">
+          <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More TaiOne apps ↗</a>
+          <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=ca-ei-parental&amp;lang=en-CA" target="_blank" rel="noopener noreferrer" data-text="feedback">Report an issue or suggestion</a>
+          <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undoLabel">Undo</button>
+  </div>
+</body>
+</html>
